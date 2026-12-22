@@ -95,6 +95,7 @@ img { max-width: 100%; display: block; }
 .nav-logo, .brand { display: flex; align-items: center; gap: 10px; }
 .nav-logo img, .logo-img {
     height: 44px; width: auto;
+    margin-left: -12px;
     filter: invert(1) contrast(1.6) brightness(1.06);
     mix-blend-mode: multiply;
 }
