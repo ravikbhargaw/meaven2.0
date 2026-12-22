@@ -16,35 +16,44 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Meaven Execution Intelligence - Structured deployment systems, site readiness validation, and post-installation QC framework.">
-    <title>Execution Intelligence & Site Readiness  Meaven</title>
+    <title>Execution Intelligence & Site Readiness | Meaven</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
     <!-- Navigation -->
+        <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
             <a href="index.html" class="nav-logo">
-                <img src="images/logo.png" alt="Meaven Designs" class="logo-img">
+                <img src="images/logo.png" alt="Meaven.in" class="logo-img">
             </a>
             <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
+                <span></span><span></span><span></span>
             </button>
             <ul class="nav-links" id="navLinks">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="products.html">Products</a></li>
+                <li class="nav-item-dropdown">
+                    <a href="products.html">Systems ▾</a>
+                    <div class="nav-dropdown">
+                        <a href="products.html">All Glass Systems &amp; Pricing</a>
+                        <a href="acoustic-partitions.html">Acoustic Partitions</a>
+                        <a href="slim-glass-partitions.html">Slim Glass Partitions</a>
+                        <a href="stile-doors.html">Stile &amp; Door Systems</a>
+                        <a href="coworking-solutions.html">Coworking &amp; Managed Offices</a>
+                    </div>
+                </li>
                 <li><a href="projects.html">Projects</a></li>
-                <li><a href="execution-intelligence.html" class="active">Execution Intelligence</a></li>
+                <li><a href="execution-intelligence.html">Execution QA</a></li>
                 <li><a href="insights.html">Insights</a></li>
-                <li><a href="https://hub.meaven.in" class="nav-login">Client Login</a></li>
-                <li><a href="contact.html" class="nav-cta">Contact</a></li>
+                <li><a href="about.html">About</a></li>
             </ul>
+            <div class="nav-actions">
+                <a href="contact.html" class="btn btn-dark">Request BOQ</a>
+            </div>
         </div>
     </nav>
 
@@ -140,31 +149,49 @@
     </section>
 
     <!-- Footer -->
+        <!-- Footer -->
     <footer class="footer" id="footer">
         <div class="container">
             <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="index.html" class="nav-logo">
-                        <img src="images/logo.png" alt="Meaven Designs" class="logo-img">
-                    </a>
-                    <p class="footer-tagline">Executed with precision.</p>
+                <div>
+                    <strong style="font-family:var(--font-heading);font-size:17px;color:var(--ink);">MEAVEN</strong>
+                    <p style="margin-top:6px;max-width:280px;">B2B Architectural Glass Specialist — supply, fabrication &amp; installation in Bangalore since 2019.</p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Systems</h4>
+                    <ul>
+                        <li><a href="products.html">All Systems &amp; Pricing</a></li>
+                        <li><a href="acoustic-partitions.html">Acoustic Partitions</a></li>
+                        <li><a href="slim-glass-partitions.html">Slim Glass Partitions</a></li>
+                        <li><a href="stile-doors.html">Stile &amp; Door Systems</a></li>
+                        <li><a href="coworking-solutions.html">Coworking Rollouts</a></li>
+                    </ul>
                 </div>
                 <div class="footer-links-group">
                     <h4>Company</h4>
                     <ul>
-                        <li><a href="about.html">About</a></li>
                         <li><a href="projects.html">Projects</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                        <li><a href="execution-intelligence.html">Execution Intelligence</a></li>
+                        <li><a href="execution-intelligence.html">Execution QA</a></li>
+                        <li><a href="insights.html">Insights</a></li>
+                        <li><a href="about.html">About Meaven</a></li>
                     </ul>
                 </div>
                 <div class="footer-links-group">
-                    <h4>Get in Touch</h4>
+                    <h4>Contact</h4>
                     <ul>
-                        <li><a href="https://wa.me/918296077466">WhatsApp</a></li>
+                        <li><a href="https://wa.me/918296077466">+91 82960 77466</a></li>
                         <li><a href="mailto:hello@meaven.in">hello@meaven.in</a></li>
+                        <li>Bellandur, Bangalore 560103</li>
                     </ul>
                 </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Meaven.in. All rights reserved.</span>
+                <span>
+                    <a href="privacy-policy.html">Privacy Policy</a> ·
+                    <a href="terms-of-use.html">Terms of Use</a> ·
+                    <a href="shower-enclosures.html" style="opacity:0.45;">Custom Enclosures</a>
+                </span>
             </div>
         </div>
     </footer>

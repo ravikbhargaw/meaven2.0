@@ -28,32 +28,40 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
     <!-- Navigation -->
+        <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
             <a href="index.html" class="nav-logo">
-                <img src="images/logo.png" alt="Meaven Designs" class="logo-img">
+                <img src="images/logo.png" alt="Meaven.in" class="logo-img">
             </a>
             <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
+                <span></span><span></span><span></span>
             </button>
             <ul class="nav-links" id="navLinks">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="products.html">Products</a></li>
+                <li class="nav-item-dropdown">
+                    <a href="products.html">Systems ▾</a>
+                    <div class="nav-dropdown">
+                        <a href="products.html">All Glass Systems &amp; Pricing</a>
+                        <a href="acoustic-partitions.html">Acoustic Partitions</a>
+                        <a href="slim-glass-partitions.html">Slim Glass Partitions</a>
+                        <a href="stile-doors.html">Stile &amp; Door Systems</a>
+                        <a href="coworking-solutions.html">Coworking &amp; Managed Offices</a>
+                    </div>
+                </li>
                 <li><a href="projects.html">Projects</a></li>
-                <li><a href="https://wa.me/918296077466?text=Hi%2C%20I%27d%20like%20to%20receive%20your%20Company%20Profile%20PDF." class="footer-download-btn">Download Company Profile</a></li>
-                <li><a href="about.html">About</a></li>
+                <li><a href="execution-intelligence.html">Execution QA</a></li>
                 <li><a href="insights.html">Insights</a></li>
-                <li><a href="https://hub.meaven.in" class="nav-login">Client Login</a></li>
-                <li><a href="contact.html" class="nav-cta">Contact</a></li>
+                <li><a href="about.html">About</a></li>
             </ul>
+            <div class="nav-actions">
+                <a href="contact.html" class="btn btn-dark">Request BOQ</a>
+            </div>
         </div>
     </nav>
 
@@ -303,60 +311,49 @@
     </section>
 
     <!-- Footer -->
+        <!-- Footer -->
     <footer class="footer" id="footer">
         <div class="container">
             <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="index.html" class="nav-logo">
-                        <img src="images/logo.png" alt="Meaven Designs" class="logo-img">
-                    </a>
-                    <p class="footer-tagline">Executed with precision.</p>
-                    <div class="footer-social">
-                        <a href="https://wa.me/918296077466" aria-label="WhatsApp" class="social-icon">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                        </a>
-                        <a href="mailto:hello@meaven.in" aria-label="Email" class="social-icon">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                        </a>
-                    </div>
+                <div>
+                    <strong style="font-family:var(--font-heading);font-size:17px;color:var(--ink);">MEAVEN</strong>
+                    <p style="margin-top:6px;max-width:280px;">B2B Architectural Glass Specialist — supply, fabrication &amp; installation in Bangalore since 2019.</p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Systems</h4>
+                    <ul>
+                        <li><a href="products.html">All Systems &amp; Pricing</a></li>
+                        <li><a href="acoustic-partitions.html">Acoustic Partitions</a></li>
+                        <li><a href="slim-glass-partitions.html">Slim Glass Partitions</a></li>
+                        <li><a href="stile-doors.html">Stile &amp; Door Systems</a></li>
+                        <li><a href="coworking-solutions.html">Coworking Rollouts</a></li>
+                    </ul>
                 </div>
                 <div class="footer-links-group">
                     <h4>Company</h4>
                     <ul>
-                        <li><a href="about.html">About</a></li>
                         <li><a href="projects.html">Projects</a></li>
-                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="execution-intelligence.html">Execution QA</a></li>
                         <li><a href="insights.html">Insights</a></li>
+                        <li><a href="about.html">About Meaven</a></li>
                     </ul>
                 </div>
                 <div class="footer-links-group">
-                    <h4>Products</h4>
+                    <h4>Contact</h4>
                     <ul>
-                        <li><a href="products.html">Glass Partitions</a></li>
-                        <li><a href="products.html">Stile Doors</a></li>
-                        <li><a href="products.html">Frameless Doors</a></li>
-                        <li><a href="products.html">Floor Spring Doors</a></li>
-                        <li><a href="coworking-solutions.html">Complete Solutions</a></li>
-                        <li><a href="shower-enclosures.html">Shower Enclosures</a></li>
-                    </ul>
-                </div>
-                <div class="footer-links-group">
-                    <h4>Get in Touch</h4>
-                    <ul>
-                        <li><a href="https://wa.me/918296077466">WhatsApp</a></li>
+                        <li><a href="https://wa.me/918296077466">+91 82960 77466</a></li>
                         <li><a href="mailto:hello@meaven.in">hello@meaven.in</a></li>
-                        <li><span>Bangalore, India</span></li>
+                        <li>Bellandur, Bangalore 560103</li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 1rem;">
-                    <p>&copy; 2026 Meaven Intelligence. All rights reserved.</p>
-                    <div class="footer-legal-links">
-                        <a href="privacy-policy.html" style="color: inherit; text-decoration: none; margin-left: 1.5rem; opacity: 0.7;">Privacy Policy</a>
-                        <a href="terms-of-use.html" style="color: inherit; text-decoration: none; margin-left: 1.5rem; opacity: 0.7;">Terms of Use</a>
-                    </div>
-                </div>
+                <span>&copy; 2026 Meaven.in. All rights reserved.</span>
+                <span>
+                    <a href="privacy-policy.html">Privacy Policy</a> ·
+                    <a href="terms-of-use.html">Terms of Use</a> ·
+                    <a href="shower-enclosures.html" style="opacity:0.45;">Custom Enclosures</a>
+                </span>
             </div>
         </div>
     </footer>
