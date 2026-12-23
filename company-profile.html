@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meaven.in — B2B Architectural Glass Specialist | Company Profile</title>
+  <meta name="description" content="Official B2B Company Profile for Meaven.in — Architectural Glass Specialist in Bangalore." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --stone: #F6F4EF;
+      --stone-deep: #EAE5DA;
+      --obsidian: #151412;
+      --obsidian-soft: #1F1D1A;
+      --ink: #161513;
+      --ink-muted: #58544D;
+      --bronze: #9A7744;
+      --gold: #DFC384;
+      --line: rgba(22, 21, 19, 0.14);
+      --line-light: rgba(246, 244, 239, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #CFC9BC;
+      color: var(--ink);
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.03em; line-height: 1.04; }
+    .serif { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Web Toolbar */
+    .web-toolbar {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--obsidian); color: #F6F4EF;
+      padding: 12px 28px; display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .tb-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .tb-btn {
+      display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px;
+      border-radius: 3px; font-size: 13px; font-weight: 600; cursor: pointer;
+      border: 1px solid transparent; font-family: inherit;
+    }
+    .tb-primary { background: var(--bronze); color: #FFF; }
+    .tb-outline { background: transparent; border-color: rgba(246,244,239,0.28); color: #F6F4EF; }
+
+    /* Deck & A4 Landscape Pages */
+    .deck { padding: 32px 16px 64px; display: flex; flex-direction: column; align-items: center; gap: 30px; }
+    .page {
+      width: 1122px; height: 793px; background: var(--stone);
+      box-shadow: 0 28px 70px rgba(21,20,18,0.22);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 42px 52px 34px;
+    }
+    .page-dark { background: var(--obsidian); color: #F6F4EF; }
+    .page-alt { background: var(--stone-deep); }
+
+    /* Architectural Corner Marks & Spine */
+    .arch-frame {
+      position: absolute; inset: 18px; pointer-events: none;
+      border: 1px solid var(--line); z-index: 2;
+    }
+    .page-dark .arch-frame { border-color: var(--line-light); }
+
+    .top-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--bronze);
+      padding-bottom: 12px; border-bottom: 1px solid var(--line); z-index: 3;
+    }
+    .page-dark .top-meta { color: var(--gold); border-bottom-color: var(--line-light); }
+    .bot-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.06em;
+      color: var(--ink-muted); padding-top: 12px; border-top: 1px solid var(--line); z-index: 3;
+    }
+    .page-dark .bot-meta { color: rgba(246,244,239,0.55); border-top-color: var(--line-light); }
+
+    .logo-dark { height: 38px; width: auto; filter: invert(1) contrast(1.6) brightness(1.06); mix-blend-mode: multiply; margin-left: -10px; }
+    .logo-light { height: 38px; width: auto; margin-left: -10px; }
+
+    /* PAGE 1: FULL-BLEED CINEMATIC COVER */
+    .p1-cover { padding: 46px 56px 38px; color: #F6F4EF; background: #141311; }
+    .p1-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.52; }
+    .p1-grad {
+      position: absolute; inset: 0;
+      background: linear-gradient(105deg, rgba(18,17,15,0.95) 0%, rgba(18,17,15,0.72) 52%, rgba(18,17,15,0.28) 100%);
+    }
+    .p1-top { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: center; }
+    .p1-mid { position: relative; z-index: 3; max-width: 680px; margin: auto 0; }
+    .p1-mid h1 { font-size: 64px; font-weight: 600; color: #FFFFFF; margin: 16px 0 20px; }
+    .p1-mid h1 .serif { color: var(--gold); font-size: 74px; }
+    .p1-mid p { font-size: 17px; color: rgba(246,244,239,0.82); max-width: 520px; }
+    .p1-bottom {
+      position: relative; z-index: 3; display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(246,244,239,0.22); padding-top: 18px; gap: 16px;
+    }
+    .p1-stat strong { font-family: 'Space Grotesk', sans-serif; font-size: 28px; color: var(--gold); display: block; }
+    .p1-stat span { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; text-transform: uppercase; color: rgba(246,244,239,0.72); }
+
+    /* PAGE 2: EDITORIAL MANIFESTO SPLIT */
+    .p2-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center; flex: 1; z-index: 3; }
+    .p2-quote { font-size: 38px; line-height: 1.12; margin-bottom: 22px; }
+    .p2-quote .serif { color: var(--bronze); font-size: 44px; }
+    .p2-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
+    .p2-pillars > div {
+      background: #FFFFFF; border: 1px solid var(--line); border-top: 3px solid var(--bronze);
+      border-radius: 4px; padding: 14px 16px;
+      box-shadow: 0 12px 26px rgba(22,21,19,0.08), 4px 4px 0 rgba(154,119,68,0.14);
+    }
+    .p2-pillars h4 { font-size: 14.5px; margin-bottom: 5px; color: var(--ink); }
+    .p2-pillars p { font-size: 12px; color: var(--ink-muted); }
+    .p2-photo-wrap {
+      position: relative; height: 530px; border: 1px solid var(--line); border-radius: 4px; overflow: hidden;
+      box-shadow: 0 18px 38px rgba(22,21,19,0.12), 6px 6px 0 rgba(154,119,68,0.16);
+    }
+    .p2-photo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .p2-tag {
+      position: absolute; bottom: 16px; left: 16px; right: 16px;
+      background: rgba(21,20,18,0.9); color: #F6F4EF; padding: 12px 16px;
+      border-left: 3px solid var(--gold); font-size: 12px;
+    }
+
+    /* PAGE 3: UNIFORM 3D ARCHITECTURAL ICP CARDS */
+    .p3-stage {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+      z-index: 3; margin: 18px 0 16px; perspective: 1200px;
+    }
+    .p3-card {
+      background: #FFFFFF; border: 1px solid var(--line);
+      border-top: 4px solid var(--bronze); border-radius: 4px;
+      padding: 28px 26px 24px;
+      box-shadow: 0 18px 38px rgba(22, 21, 19, 0.10), 6px 6px 0 rgba(154, 119, 68, 0.14);
+      display: grid; grid-template-rows: auto 54px 72px auto; gap: 12px;
+      align-content: start;
+    }
+    .p3-card-top { display: flex; justify-content: space-between; align-items: baseline; }
+    .p3-num { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 56px; line-height: 0.85; color: var(--bronze); }
+    .p3-tag { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: var(--ink-muted); }
+    .p3-card h3 { font-size: 22px; line-height: 1.15; align-self: start; }
+    .p3-card p { font-size: 13.5px; color: var(--ink-muted); line-height: 1.5; align-self: start; }
+    .p3-list { list-style: none; border-top: 1px solid var(--line); padding-top: 14px; font-size: 12.5px; }
+    .p3-list li { padding: 5px 0; }
+    .p3-list li::before { content: "— "; color: var(--bronze); font-weight: 700; }
+    .p3-foot-band {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; z-index: 3; margin-bottom: 12px;
+    }
+    .p3-kpi {
+      background: #FFFFFF; border: 1px solid var(--line); border-radius: 4px; padding: 12px 18px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 12px;
+      box-shadow: 0 8px 18px rgba(22,21,19,0.07), 3px 3px 0 rgba(154,119,68,0.14);
+    }
+    .p3-kpi strong { font-family: 'Space Grotesk', sans-serif; font-size: 18px; color: var(--ink); }
+
+    /* PAGE 4: ARCHITECTURAL CAD + SPEC SHEET */
+    .p4-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; flex: 1; z-index: 3; margin: 14px 0; }
+    .cad-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .cad-card {
+      background: #FFFFFF; border: 1px solid var(--line); border-top: 3px solid var(--bronze);
+      border-radius: 4px; padding: 18px;
+      box-shadow: 0 14px 30px rgba(22,21,19,0.09), 5px 5px 0 rgba(154,119,68,0.14);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .cad-svg-box {
+      height: 86px; background: var(--stone); border: 1px dashed rgba(22,21,19,0.18);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
+    }
+    .cad-card h4 { font-size: 16.5px; margin-bottom: 4px; }
+    .cad-card p { font-size: 12px; color: var(--ink-muted); margin-bottom: 10px; }
+    .cad-meta { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--bronze); font-weight: 600; border-top: 1px solid var(--line); padding-top: 8px; display: flex; justify-content: space-between; }
+    .p4-showcase {
+      position: relative; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; height: 100%;
+      box-shadow: 0 18px 38px rgba(22,21,19,0.12), 6px 6px 0 rgba(154,119,68,0.16);
+    }
+    .p4-showcase img { width: 100%; height: 100%; object-fit: cover; }
+    .p4-cap { position: absolute; bottom: 0; left: 0; right: 0; padding: 18px; background: linear-gradient(transparent, rgba(21,20,18,0.9)); color: #FFF; }
+
+    /* PAGE 5: DARK BLUEPRINT EXECUTION SPREAD */
+    .p5-blueprint {
+      background-image:
+        linear-gradient(rgba(223,195,132,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(223,195,132,0.05) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .p5-gates { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; z-index: 3; margin: 16px 0; }
+    .p5-gate {
+      background: rgba(255,255,255,0.05); border: 1px solid var(--line-light);
+      border-top: 3px solid var(--gold); border-radius: 4px; padding: 18px;
+      box-shadow: 0 16px 32px rgba(0,0,0,0.42), 5px 5px 0 rgba(223,195,132,0.16);
+    }
+    .p5-gate small { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--gold); display: block; margin-bottom: 8px; }
+    .p5-gate h4 { font-size: 17px; color: #FFFFFF; margin-bottom: 6px; }
+    .p5-gate p { font-size: 12px; color: rgba(246,244,239,0.72); }
+    .p5-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; flex: 1; min-height: 0; margin-bottom: 14px; z-index: 3; }
+    .p5-photo {
+      position: relative; border: 1px solid var(--line-light); border-radius: 4px; overflow: hidden; height: 100%; min-height: 0;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.45), 6px 6px 0 rgba(223,195,132,0.16);
+    }
+    .p5-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* PAGE 6: STAT MONUMENT + 18 CLIENT 3D CARDS */
+    .p6-grid { display: grid; grid-template-columns: 0.78fr 1.22fr; gap: 32px; flex: 1; z-index: 3; align-items: center; }
+    .p6-stat-big {
+      background: #FFFFFF; border: 1px solid var(--line); border-left: 4px solid var(--bronze);
+      border-radius: 4px; padding: 14px 18px; margin-bottom: 12px;
+      box-shadow: 0 12px 26px rgba(22,21,19,0.08), 4px 4px 0 rgba(154,119,68,0.14);
+    }
+    .p6-stat-big:last-child { margin-bottom: 0; }
+    .p6-stat-big strong { font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1; color: var(--ink); display: block; }
+    .p6-stat-big span { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; text-transform: uppercase; color: var(--bronze); }
+    .logo-wall {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px;
+    }
+    .logo-cell {
+      background: #FFFFFF; border: 1px solid var(--line); border-top: 2px solid var(--bronze);
+      border-radius: 4px; height: 78px; display: flex; align-items: center; justify-content: center; padding: 10px;
+      box-shadow: 0 8px 18px rgba(22,21,19,0.07), 3px 3px 0 rgba(154,119,68,0.14);
+    }
+    .logo-cell img { max-height: 36px; max-width: 130px; object-fit: contain; filter: grayscale(1) brightness(0.18); }
+    .logo-cell img.logo-invert { filter: invert(1) grayscale(1) brightness(0.18); }
+    .logo-cell span { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* PAGE 7: ASYMMETRIC MAGAZINE MOSAIC */
+    .p7-mosaic { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; height: 545px; min-height: 0; z-index: 3; margin: 14px 0; }
+    .p7-right { display: grid; grid-template-rows: 1fr 1fr; gap: 14px; height: 100%; min-height: 0; }
+    .p7-right-bot { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; min-height: 0; height: 100%; }
+    .tile {
+      position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 4px; height: 100%; min-height: 0;
+      box-shadow: 0 16px 34px rgba(22,21,19,0.12), 5px 5px 0 rgba(154,119,68,0.16);
+    }
+    .tile img { width: 100%; height: 100%; object-fit: cover; }
+    .tile-cap {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 14px 16px;
+      background: linear-gradient(transparent, rgba(21,20,18,0.88)); color: #FFFFFF;
+    }
+    .tile-cap small { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: var(--gold); text-transform: uppercase; }
+    .tile-cap h4 { font-size: 14px; margin-top: 2px; }
+
+    /* PAGE 8: CLOSING MONOLITH */
+    .p8-center {
+      flex: 1; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; z-index: 3;
+    }
+    .p8-card {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(223,195,132,0.32);
+      border-top: 4px solid var(--gold); padding: 36px; border-radius: 4px;
+      box-shadow: 0 22px 46px rgba(0,0,0,0.5), 7px 7px 0 rgba(223,195,132,0.18);
+    }
+    .p8-row { padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .p8-row:last-child { border-bottom: none; }
+    .p8-row small { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 3px; }
+    .p8-row strong { font-family: 'Space Grotesk', sans-serif; font-size: 20px; color: #FFFFFF; }
+
+    @page { size: A4 landscape; margin: 0; }
+    @media print {
+      html, body { width: 297mm; background: none; margin: 0; padding: 0; }
+      .web-toolbar { display: none !important; }
+      .deck { padding: 0; gap: 0; display: block; }
+      .page {
+        width: 297mm; height: 209.5mm; box-shadow: none; margin: 0;
+        page-break-after: always; break-after: page;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      }
+      .page:last-child { page-break-after: auto; break-after: auto; }
+    }
+    @media screen and (max-width: 1160px) {
+      .page { width: 100%; height: auto; min-height: 520px; padding: 28px 22px; }
+      .p2-grid, .p3-stage, .p3-foot-band, .p4-grid, .cad-stack, .p5-gates, .p5-photos, .p6-grid, .p7-mosaic, .p8-center, .p1-bottom {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- WEB TOOLBAR -->
+  <div class="web-toolbar">
+    <div style="display:flex;align-items:center;gap:14px;font-size:13.5px;">
+      <strong style="font-family:'Space Grotesk',sans-serif;">Meaven.in · Architectural Monograph (2026)</strong>
+      <span style="opacity:0.65;">8-Page B2B Profile</span>
+    </div>
+    <div class="tb-actions">
+      <a href="Meaven-Company-Profile.pdf" download class="tb-btn tb-primary">⬇ Download PDF</a>
+      <button onclick="window.print()" class="tb-btn tb-outline">Print / Save Copy</button>
+      <a href="https://wa.me/919980713989?text=Hi%20Meaven.in%2C%20I%20reviewed%20your%20Company%20Profile%20and%20would%20like%20to%20discuss%20a%20project." class="tb-btn tb-outline">WhatsApp Team</a>
+      <a href="index.html" class="tb-btn tb-outline">← Back to Website</a>
+    </div>
+  </div>
+
+  <main class="deck">
+
+    <!-- PAGE 1: FULL-BLEED CINEMATIC COVER -->
+    <section class="page p1-cover">
+      <img src="images/portfolio/Black Matte - 45MM - 2.jpg" alt="45mm Matte Black Acoustic Partition" class="p1-bg" />
+      <div class="p1-grad"></div>
+      <div class="arch-frame" style="border-color:rgba(223,195,132,0.28);"></div>
+
+      <div class="p1-top">
+        <img src="images/logo.png" alt="Meaven.in" class="logo-light" />
+        <span class="mono" style="font-size:11px;letter-spacing:0.1em;color:var(--gold);">2026 ARCHITECTURAL MONOGRAPH · BANGALORE</span>
+      </div>
+
+      <div class="p1-mid">
+        <span class="mono" style="font-size:11px;letter-spacing:0.1em;color:var(--gold);text-transform:uppercase;">B2B Architectural Glass Specialist</span>
+        <h1>Commercial glass, <span class="serif">executed</span> to the millimeter.</h1>
+        <p>Full-scope supply, custom fabrication, and zero-snag installation of office glass partitions, slim line aluminium systems, acoustic doors, and facades.</p>
+      </div>
+
+      <div class="p1-bottom">
+        <div class="p1-stat"><strong>50+</strong><span>Commercial Sites</span></div>
+        <div class="p1-stat"><strong>45 dB STC</strong><span>Acoustic Isolation</span></div>
+        <div class="p1-stat"><strong>40+ / 60+</strong><span>Pre-Site &amp; QC Checks</span></div>
+        <div class="p1-stat"><strong>4 hrs</strong><span>Fixed BOQ Turnaround</span></div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: EDITORIAL MANIFESTO -->
+    <section class="page">
+      <div class="arch-frame"></div>
+      <div class="top-meta">
+        <span>01 · The Meaven Standard</span>
+        <span>MEAVEN.IN · 02 / 08</span>
+      </div>
+
+      <div class="p2-grid">
+        <div>
+          <h2 class="p2-quote">Drawings don’t fail on paper. They fail in the <span class="serif">10 millimeters</span> between civil work and glass.</h2>
+          <p style="font-size:14.5px;color:var(--ink-muted);margin-bottom:14px;">Founded in Bangalore in 2019, Meaven.in bridges the gap between architectural intent and site reality. Most fit-out delays happen when unverified slab levels, ceiling drift, and fragmented hardware vendors collide.</p>
+          <p style="font-size:14.5px;color:var(--ink-muted);">We are <strong>not</strong> a labour-only crew. As your <strong>Architectural Glass Specialist</strong>, we own the entire scope under one fixed BOQ: laser site audit, CAD reconciliation, aluminium &amp; safety glass supply, vetted fabrication, hardware, and snag-free handover.</p>
+          <div class="p2-pillars">
+            <div>
+              <h4>Complete Material + Install</h4>
+              <p>25–100mm aluminium profiles, IS 2553 toughened/laminated glass, Dorma / Ozone / Häfele hardware.</p>
+            </div>
+            <div>
+              <h4>Single-Point Accountability</h4>
+              <p>100% GST-compliant billing, fixed BOQ in 4 working hours, and one dedicated site lead.</p>
+            </div>
+          </div>
+        </div>
+        <div class="p2-photo-wrap">
+          <img src="images/about-fabrication.png" alt="Precision glass fabrication" />
+          <div class="p2-tag">
+            <div class="mono" style="font-size:10px;color:var(--gold);">PRODUCTION FREEZE</div>
+            Every pane is tempered only after laser site verification.
+          </div>
+        </div>
+      </div>
+
+      <div class="bot-meta">
+        <span>MEAVEN.IN · ARCHITECTURAL GLASS SPECIALIST</span>
+        <span>02 / 08</span>
+      </div>
+    </section>
+
+    <!-- PAGE 3: OVERSIZED TYPOGRAPHIC ICP COLUMNS -->
+    <section class="page page-alt">
+      <div class="arch-frame"></div>
+      <div class="top-meta">
+        <span>02 · Who We Serve</span>
+        <span>MEAVEN.IN · 03 / 08</span>
+      </div>
+
+      <div style="z-index:3;">
+        <h2 style="font-size:38px;">Built around <span class="serif" style="color:var(--bronze);font-size:44px;">how</span> your team delivers spaces.</h2>
+      </div>
+
+      <div class="p3-stage">
+        <div class="p3-card">
+          <div class="p3-card-top">
+            <div class="p3-num">01</div>
+            <span class="p3-tag">PRIMARY PARTNER</span>
+          </div>
+          <h3>Architects &amp; Design-Build Firms</h3>
+          <p>We protect your design intent on-site by reconciling CAD drawings against civil tolerances before glass is cut.</p>
+          <ul class="p3-list">
+            <li>Laser floor &amp; soffit audit before freeze</li>
+            <li>25mm / 45mm / 100mm profile detailing</li>
+            <li>Snag-controlled handover with QC sign-off</li>
+          </ul>
+        </div>
+
+        <div class="p3-card">
+          <div class="p3-card-top">
+            <div class="p3-num">02</div>
+            <span class="p3-tag">DIRECT ENTERPRISE</span>
+          </div>
+          <h3>Corporate Offices &amp; GCC Suites</h3>
+          <p>Single-point office glass partition &amp; acoustic door delivery for boardrooms and executive cabins on fixed timelines.</p>
+          <ul class="p3-list">
+            <li>Fixed-scope BOQ within 4 working hours</li>
+            <li>Clean coordination alongside MEP &amp; HVAC</li>
+            <li>100% GST compliant billing &amp; warranty</li>
+          </ul>
+        </div>
+
+        <div class="p3-card">
+          <div class="p3-card-top">
+            <div class="p3-num">03</div>
+            <span class="p3-tag">MULTI-SITE SCALE</span>
+          </div>
+          <h3>Coworking &amp; Managed Offices</h3>
+          <p>Repeatable high-volume deployment (2,000+ sqft) with acoustic meeting pods and standardized hardware across floors.</p>
+          <ul class="p3-list">
+            <li>High-STC meeting pods &amp; team suites</li>
+            <li>Volume rate structures for repeat rollouts</li>
+            <li>Fast turnaround for tenant move-in</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="p3-foot-band">
+        <div class="p3-kpi"><span>Standard Scope (SOHO)</span><strong>0–500 sqft</strong></div>
+        <div class="p3-kpi"><span>Growth Fit-Outs</span><strong>500–2,000 sqft</strong></div>
+        <div class="p3-kpi"><span>Enterprise Rollouts</span><strong>2,000+ sqft</strong></div>
+      </div>
+
+      <div class="bot-meta">
+        <span>MEAVEN.IN · BANGALORE COMMERCIAL INTERIORS</span>
+        <span>03 / 08</span>
+      </div>
+    </section>
+
+    <!-- PAGE 4: ARCHITECTURAL CAD + SPEC SHEET -->
+    <section class="page">
+      <div class="arch-frame"></div>
+      <div class="top-meta">
+        <span>03 · Architectural Systems &amp; Profiles</span>
+        <span>MEAVEN.IN · 04 / 08</span>
+      </div>
+
+      <div style="z-index:3;">
+        <h2 style="font-size:34px;">Engineered office glass partitions, <span class="serif" style="color:var(--bronze);font-size:40px;">doors &amp; facades.</span></h2>
+      </div>
+
+      <div class="p4-grid">
+        <div class="cad-stack">
+          <!-- CAD 1: Double Glazed -->
+          <div class="cad-card">
+            <div class="cad-svg-box">
+              <svg width="150" height="60" viewBox="0 0 150 60" fill="none">
+                <rect x="45" y="4" width="60" height="10" fill="#161513"/>
+                <rect x="45" y="46" width="60" height="10" fill="#161513"/>
+                <rect x="54" y="14" width="6" height="32" fill="#8DD3E8" fill-opacity="0.55" stroke="#161513" stroke-width="1"/>
+                <rect x="90" y="14" width="6" height="32" fill="#8DD3E8" fill-opacity="0.55" stroke="#161513" stroke-width="1"/>
+                <line x1="65" y1="30" x2="85" y2="30" stroke="#9A7744" stroke-dasharray="2 2"/>
+                <text x="112" y="34" font-family="monospace" font-size="9" fill="#58544D">100mm</text>
+              </svg>
+            </div>
+            <div>
+              <h4>Double-Glazed Acoustic</h4>
+              <p>Dual-pane air cavity with acoustic PVB interlayers for boardrooms.</p>
+            </div>
+            <div class="cad-meta"><span>10+10 / 12mm</span><span>Up to 45 dB STC</span></div>
+          </div>
+
+          <!-- CAD 2: Slim Line -->
+          <div class="cad-card">
+            <div class="cad-svg-box">
+              <svg width="150" height="60" viewBox="0 0 150 60" fill="none">
+                <rect x="61" y="4" width="28" height="9" fill="#161513"/>
+                <rect x="61" y="47" width="28" height="9" fill="#161513"/>
+                <rect x="72" y="13" width="6" height="34" fill="#8DD3E8" fill-opacity="0.55" stroke="#161513" stroke-width="1"/>
+                <text x="98" y="34" font-family="monospace" font-size="9" fill="#58544D">25–45mm</text>
+              </svg>
+            </div>
+            <div>
+              <h4>Slim Line Aluminium</h4>
+              <p>Ultra-minimalist anodized or matte black single-glazed partitions.</p>
+            </div>
+            <div class="cad-meta"><span>10 / 12mm</span><span>7–10 Days</span></div>
+          </div>
+
+          <!-- CAD 3: Stile Doors -->
+          <div class="cad-card">
+            <div class="cad-svg-box">
+              <svg width="150" height="60" viewBox="0 0 150 60" fill="none">
+                <rect x="52" y="5" width="46" height="50" stroke="#161513" stroke-width="3" fill="#8DD3E8" fill-opacity="0.25"/>
+                <line x1="88" y1="22" x2="88" y2="38" stroke="#9A7744" stroke-width="2.5"/>
+                <line x1="54" y1="51" x2="96" y2="51" stroke="#9A7744" stroke-width="2"/>
+                <text x="104" y="34" font-family="monospace" font-size="9" fill="#58544D">Vascal</text>
+              </svg>
+            </div>
+            <div>
+              <h4>Stile &amp; Door Systems</h4>
+              <p>Stile with Vascal, frameless hinge &amp; floor-spring doors with drop seals.</p>
+            </div>
+            <div class="cad-meta"><span>Dorma / Ozone</span><span>Smart Lock Ready</span></div>
+          </div>
+
+          <!-- CAD 4: Facades -->
+          <div class="cad-card">
+            <div class="cad-svg-box">
+              <svg width="150" height="60" viewBox="0 0 150 60" fill="none">
+                <rect x="30" y="8" width="90" height="44" fill="#8DD3E8" fill-opacity="0.28" stroke="#161513" stroke-width="1.5"/>
+                <line x1="75" y1="8" x2="75" y2="52" stroke="#161513" stroke-width="1"/>
+                <circle cx="75" cy="20" r="3" fill="#9A7744"/>
+                <circle cx="75" cy="40" r="3" fill="#9A7744"/>
+                <text x="32" y="58" font-family="monospace" font-size="8" fill="#58544D">STRUCTURAL / SGP</text>
+              </svg>
+            </div>
+            <div>
+              <h4>Commercial Facades</h4>
+              <p>Wind-load engineered storefront glazing, lobbies &amp; structural fins.</p>
+            </div>
+            <div class="cad-meta"><span>12mm+ / SGP</span><span>40+ Civil Checks</span></div>
+          </div>
+        </div>
+
+        <div class="p4-showcase">
+          <img src="images/product-partition.png" alt="Meaven acoustic glass partition system" />
+          <div class="p4-cap">
+            <div class="mono" style="font-size:10px;color:var(--gold);">SYSTEM FINISHES</div>
+            <h4 style="font-size:17px;">Matte Black · Champagne Bronze · Anodized Silver</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="bot-meta">
+        <span>MEAVEN.IN · CAD PROFILES &amp; SPECIFICATIONS</span>
+        <span>04 / 08</span>
+      </div>
+    </section>
+
+    <!-- PAGE 5: DARK BLUEPRINT EXECUTION INTELLIGENCE -->
+    <section class="page page-dark p5-blueprint">
+      <div class="arch-frame"></div>
+      <div class="top-meta">
+        <span>04 · Execution Intelligence Layer</span>
+        <span>MEAVEN.IN · 05 / 08</span>
+      </div>
+
+      <div style="z-index:3;">
+        <h2 style="font-size:36px;color:#FFF;">40+ Pre-Site &amp; 60+ QC Checks: <span class="serif" style="color:var(--gold);font-size:42px;">Zero rework</span> before glass is cut.</h2>
+      </div>
+
+      <div class="p5-gates">
+        <div class="p5-gate">
+          <small>GATE 01 · 40+ CHECKS</small>
+          <h4>Site Readiness Audit</h4>
+          <p>Laser check of slab level (±1.5mm), ceiling plumb, and MEP clearances before glass freeze.</p>
+        </div>
+        <div class="p5-gate">
+          <small>GATE 02 · FREEZE</small>
+          <h4>CAD Reconciliation</h4>
+          <p>Architect drawings reconciled with site realities so every panel fits first time.</p>
+        </div>
+        <div class="p5-gate">
+          <small>GATE 03 · DEPLOY</small>
+          <h4>Controlled Install</h4>
+          <p>Dedicated site supervision running cleanly alongside flooring, HVAC &amp; electrical teams.</p>
+        </div>
+        <div class="p5-gate">
+          <small>GATE 04 · 60+ QC</small>
+          <h4>Zero-Snag Handover</h4>
+          <p>Hardware calibration, drop-seal acoustic compression &amp; silicone finish signed off.</p>
+        </div>
+      </div>
+
+      <div class="p5-photos">
+        <div class="p5-photo">
+          <img src="images/bare-shell-transition.png" alt="Bare-shell laser audit" />
+          <div class="tile-cap"><small>Gate 01 · Civil Readiness</small><h4>Bare-Shell Laser Audit Before Tempering</h4></div>
+        </div>
+        <div class="p5-photo">
+          <img src="images/turnkey-accountability.png" alt="Controlled commercial install" />
+          <div class="tile-cap"><small>Gate 03 · Site Execution</small><h4>Concurrent MEP-Safe Commercial Installation</h4></div>
+        </div>
+      </div>
+
+      <div class="bot-meta">
+        <span>MEAVEN.IN · EXECUTION INTELLIGENCE</span>
+        <span>05 / 08</span>
+      </div>
+    </section>
+
+    <!-- PAGE 6: STAT MONUMENT + 18 CLIENTS -->
+    <section class="page">
+      <div class="arch-frame"></div>
+      <div class="top-meta">
+        <span>05 · Track Record &amp; Client Roster</span>
+        <span>MEAVEN.IN · 06 / 08</span>
+      </div>
+
+      <div class="p6-grid">
+        <div>
+          <h2 style="font-size:34px;margin-bottom:14px;">Trusted by <span class="serif" style="color:var(--bronze);font-size:40px;">18+</span> commercial &amp; D&amp;B teams.</h2>
+          <div class="p6-stat-big"><strong>50+</strong><span>Commercial Sites Delivered</span></div>
+          <div class="p6-stat-big"><strong>40+ / 60+</strong><span>Pre-Site &amp; QC Checkpoints</span></div>
+          <div class="p6-stat-big"><strong>4 hrs</strong><span>Fixed-Scope BOQ Turnaround</span></div>
+        </div>
+
+        <div class="logo-wall">
+          <div class="logo-cell"><img src="images/woodkraft-logo.png" alt="Woodkraft India" /></div>
+          <div class="logo-cell"><img src="images/orient-logo.webp" alt="Orient Systems" /></div>
+          <div class="logo-cell"><img src="images/aerosapien-logo.png" alt="Aerosapien Technologies" style="max-height:46px;" /></div>
+          <div class="logo-cell"><img src="images/flipspaces.com logo9.png" alt="Flipspaces" /></div>
+          <div class="logo-cell"><img src="images/brigadeplus.com logo9.svg" alt="Brigade" /></div>
+          <div class="logo-cell"><img src="images/homelane.com logo9.svg" alt="HomeLane" /></div>
+          <div class="logo-cell"><img src="images/obeya.in logo9.png" alt="Obeya" /></div>
+          <div class="logo-cell"><img src="images/madgeek.in logo9.png" alt="Madgeek" /></div>
+          <div class="logo-cell"><img src="images/geecell.com logo9.svg" alt="Geecell" /></div>
+          <div class="logo-cell"><img src="images/saltworld.in logo10.png" alt="Salt World" /></div>
+          <div class="logo-cell"><img src="images/bloomworkspace.in logo11.webp" alt="Bloom Workspace" /></div>
+          <div class="logo-cell"><img src="images/BarberosWhite.png" alt="Barberos" class="logo-invert" /></div>
+          <div class="logo-cell"><img src="images/poetry-of-earth.com logo10.png" alt="Poetry of Earth" style="max-height:46px;" /></div>
+          <div class="logo-cell"><img src="images/brainchildtech.com logo10.webp" alt="Brainchild" /></div>
+          <div class="logo-cell"><span>U Clean</span></div>
+          <div class="logo-cell"><span>EBC Space</span></div>
+          <div class="logo-cell"><span>Madhu Infotech</span></div>
+          <div class="logo-cell"><span>GNA Architects</span></div>
+        </div>
+      </div>
+
+      <div class="bot-meta">
+        <span>MEAVEN.IN · BANGALORE CLIENT ROSTER</span>
+        <span>06 / 08</span>
+      </div>
+    </section>
+
+    <!-- PAGE 7: ASYMMETRIC MAGAZINE MOSAIC -->
+    <section class="page page-alt">
+      <div class="arch-frame"></div>
+      <div class="top-meta">
+        <span>06 · Selected Bangalore Installations</span>
+        <span>MEAVEN.IN · 07 / 08</span>
+      </div>
+
+      <div style="z-index:3;">
+        <h2 style="font-size:34px;">Built across <span class="serif" style="color:var(--bronze);font-size:40px;">Bangalore’s</span> tech corridors.</h2>
+      </div>
+
+      <div class="p7-mosaic">
+        <div class="tile">
+          <img src="images/portfolio/Black Matte - 45MM - 2.jpg" alt="45mm Matte Black Acoustic Cabins" />
+          <div class="tile-cap"><small>45mm Acoustic System</small><h4>Executive Cabins &amp; Boardroom Fronts</h4></div>
+        </div>
+        <div class="p7-right">
+          <div class="tile">
+            <img src="images/portfolio/Black Matte - 45MM - 3.jpg" alt="Managed Office Acoustic Bays" />
+            <div class="tile-cap"><small>Managed Office · Bangalore</small><h4>High-Density Acoustic Bays</h4></div>
+          </div>
+          <div class="p7-right-bot">
+            <div class="tile">
+              <img src="images/portfolio/IMG-20250909-WA0071.jpg" alt="Slim Line Glazed Corridor" />
+              <div class="tile-cap"><small>Slim Line Aluminium</small><h4>Curved Glazed Corridor</h4></div>
+            </div>
+            <div class="tile">
+              <img src="images/project-coworking.png" alt="Coworking Fit-Out" />
+              <div class="tile-cap"><small>Coworking Rollout</small><h4>Multi-Floor Pods</h4></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bot-meta">
+        <span>MEAVEN.IN · PORTFOLIO SHOWCASE</span>
+        <span>07 / 08</span>
+      </div>
+    </section>
+
+    <!-- PAGE 8: CLOSING ARCHITECTURAL MONOLITH -->
+    <section class="page page-dark">
+      <div class="arch-frame" style="border-color:rgba(223,195,132,0.28);"></div>
+      <div class="top-meta">
+        <span>07 · Scope Your Next Project</span>
+        <span>MEAVEN.IN · 08 / 08</span>
+      </div>
+
+      <div class="p8-center">
+        <div>
+          <img src="images/logo.png" alt="Meaven.in" class="logo-light" style="margin-bottom:28px;" />
+          <h2 style="font-size:46px;color:#FFFFFF;margin-bottom:18px;">Let’s execute your next <span class="serif" style="color:var(--gold);font-size:52px;">workspace.</span></h2>
+          <p style="font-size:15.5px;color:rgba(246,244,239,0.78);margin-bottom:24px;">Send your CAD layout, BOQ, or site location. We’ll schedule a laser readiness audit and issue a fixed-scope quote within 4 working hours.</p>
+          <div style="font-size:13px;color:rgba(246,244,239,0.72);line-height:1.7;">
+            <div><strong style="color:var(--gold);">Bangalore Micro-Markets:</strong> Bellandur ORR · Whitefield · Electronic City · Koramangala · Indiranagar · Manyata Tech Park</div>
+            <div><strong style="color:var(--gold);">GCC Remote Coordination:</strong> Singapore &amp; USA (San Jose / Des Moines)</div>
+          </div>
+        </div>
+
+        <div class="p8-card">
+          <div class="p8-row"><small>WhatsApp (BOQ &amp; Drawings)</small><strong>+91 99807 13989</strong></div>
+          <div class="p8-row"><small>Email</small><strong>hello@meaven.in</strong></div>
+          <div class="p8-row"><small>Website</small><strong>https://meaven.in</strong></div>
+          <div class="p8-row"><small>Operations Base</small><strong style="font-size:15px;font-weight:500;">Bellandur, Outer Ring Road, Bangalore 560103 · 100% GST Compliant</strong></div>
+        </div>
+      </div>
+
+      <div class="bot-meta">
+        <span>&copy; 2026 MEAVEN.IN · ARCHITECTURAL GLASS SPECIALIST</span>
+        <span>08 / 08</span>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
