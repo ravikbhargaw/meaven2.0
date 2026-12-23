@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /review.html
+Disallow: /company-profile.html
 
 # Explicitly welcome AI and LLM search crawlers
 User-agent: GPTBot
