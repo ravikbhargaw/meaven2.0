@@ -118,7 +118,30 @@
 
     <!-- 1. Hero: Interactive 3D Partition Twin -->
     <section class="hero-3d" id="hero3d">
-        <div id="canvas-wrap"><canvas id="glass-canvas"></canvas></div>
+        <div id="canvas-wrap">
+            <canvas id="glass-canvas"></canvas>
+            <div class="pins-layer" id="pinsLayer"></div>
+            <div class="sound-hud" id="soundHud">
+                <div><span>EXTERIOR</span><strong id="soundOutVal">75 dB</strong></div>
+                <div class="sound-arrow">→</div>
+                <div><span>INTERIOR</span><strong id="soundInVal">30 dB</strong></div>
+                <div><span>ATTENUATION</span><strong id="soundDropVal" style="color:#4ade80;">-45 dB Isolated</strong></div>
+            </div>
+            <div class="part-card" id="partCard" data-idx="0">
+                <div class="pc-top">
+                    <span class="pc-code" id="pcCode">01 · GPS 100BM-01</span>
+                    <button type="button" class="pc-close" id="pcClose" aria-label="Close inspector">&times;</button>
+                </div>
+                <h4 id="pcTitle">Top Ceiling Pocket</h4>
+                <span class="pc-db" id="pcDb">Plumb &amp; Upper Acoustic Seal</span>
+                <div class="pc-blueprint" id="pcBlueprint"></div>
+                <p id="pcDesc"></p>
+                <div class="pc-nav">
+                    <button type="button" id="pcPrev">← Prev Layer</button>
+                    <button type="button" id="pcNext">Next Layer →</button>
+                </div>
+            </div>
+        </div>
         <div class="container hero-ui">
             <div class="hero-copy">
                 <span class="eyebrow"><span class="live-dot"></span> Interactive 3D Partition Twin · Bangalore</span>
@@ -152,6 +175,7 @@
                         <div class="dock-btns">
                             <button class="dock-btn" id="btnDoor">Open Stile Door</button>
                             <button class="dock-btn" id="btnExplode">Explode Assembly</button>
+                            <button class="dock-btn" id="btnSound">Sound Wave (dB)</button>
                         </div>
                     </div>
                     <!-- OPTIONAL: Camera Presets (remove this div + preset JS to undo) -->
@@ -163,12 +187,18 @@
                             <button class="dock-btn" data-cam="track">Track Detail</button>
                         </div>
                     </div>
+                    <div class="explode-drawer" id="explodeDrawer">
+                        <label for="explodeSlider">Teardown</label>
+                        <input type="range" min="0" max="100" value="0" class="explode-slider" id="explodeSlider">
+                        <span class="explode-pct" id="explodePct">0%</span>
+                        <div class="layer-pills" id="layerPills"></div>
+                    </div>
                 </div>
 
                 <div class="spec-readout">
                     <div><span>ACOUSTIC</span><strong id="readoutStc">45 dB STC</strong></div>
-                    <div><span>PROFILE</span><strong id="readoutProfile">100mm Double</strong></div>
-                    <div><span>QC GATES</span><strong>40+ / 60+</strong></div>
+                    <div><span>SYSTEM &amp; DOOR</span><strong id="readoutProfile">100mm + SD 45 (46mm)</strong></div>
+                    <div><span>DOOR FRAME</span><strong id="readoutFrame">100mm · MDS-07</strong></div>
                 </div>
             </div>
         </div>
@@ -470,202 +500,9 @@
 
     <script src="main.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+    <script src="profile-drawings.js"></script>
+    <script src="partition-3d.js"></script>
     <script>
-      /* 1. Render-on-Demand Hero 3D Partition Twin */
-      (function initHero3D() {
-        const wrap = document.getElementById('canvas-wrap');
-        const canvas = document.getElementById('glass-canvas');
-        if (!window.THREE || !canvas) return;
-
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(36, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
-        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'default' });
-        renderer.setPixelRatio(1);
-        renderer.setSize(wrap.clientWidth, wrap.clientHeight);
-
-        scene.add(new THREE.HemisphereLight(0xffffff, 0xe8e2d5, 1.2));
-        const sun = new THREE.DirectionalLight(0xfff9ee, 1.5);
-        sun.position.set(5, 8, 6);
-        scene.add(sun);
-
-        const floor = new THREE.Mesh(
-          new THREE.BoxGeometry(9.5, 0.14, 5.2),
-          new THREE.MeshStandardMaterial({ color: 0xe9e4d8, roughness: 0.85 })
-        );
-        floor.position.set(1.5, -1.57, 0);
-        scene.add(floor);
-        const grid = new THREE.GridHelper(9.2, 22, 0xc9c2b2, 0xdcd6c8);
-        grid.position.set(1.5, -1.49, 0);
-        scene.add(grid);
-
-        const shadowPlane = new THREE.Mesh(
-          new THREE.PlaneGeometry(5.1, 0.7),
-          new THREE.MeshBasicMaterial({ color: 0x161513, transparent: true, opacity: 0.09, depthWrite: false })
-        );
-        shadowPlane.rotation.x = -Math.PI / 2;
-        shadowPlane.position.set(window.innerWidth > 960 ? 1.85 : 0, -1.485, 0);
-        scene.add(shadowPlane);
-
-        const assembly = new THREE.Group();
-        assembly.position.set(window.innerWidth > 960 ? 1.85 : 0, 0, 0);
-        scene.add(assembly);
-
-        const frameMat = new THREE.MeshStandardMaterial({ color: 0x1e1e20, roughness: 0.35, metalness: 0.75 });
-        const glassMat = new THREE.MeshPhongMaterial({
-          color: 0xdff0f2, specular: 0xffffff, shininess: 140,
-          transparent: true, opacity: 0.34, side: THREE.DoubleSide
-        });
-
-        const topTrack = new THREE.Group(), bottomTrack = new THREE.Group();
-        const glassFront = new THREE.Group(), glassBack = new THREE.Group();
-        const mullions = new THREE.Group(), doorPivot = new THREE.Group();
-        assembly.add(topTrack, bottomTrack, glassFront, glassBack, mullions, doorPivot);
-
-        function addBar(p, w, h, d, x, y, z) {
-          const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), frameMat);
-          m.position.set(x, y, z); p.add(m);
-        }
-        addBar(topTrack, 4.8, 0.08, 0.12, 0, 1.45, 0);
-        addBar(bottomTrack, 4.8, 0.07, 0.12, 0, -1.46, 0);
-        [-2.37, -0.78, 0.42, 2.37].forEach(x => addBar(mullions, 0.055, 2.86, 0.11, x, 0, 0));
-
-        [[1.53, -1.575], [1.89, 1.395]].forEach(([w, x]) => {
-          const g1 = new THREE.Mesh(new THREE.BoxGeometry(w, 2.8, 0.012), glassMat);
-          g1.position.set(x, 0, 0.032); glassFront.add(g1);
-          const g2 = new THREE.Mesh(new THREE.BoxGeometry(w, 2.8, 0.012), glassMat);
-          g2.position.set(x, 0, -0.032); glassBack.add(g2);
-        });
-
-        doorPivot.position.set(-0.75, 0, 0);
-        const leaf = new THREE.Group(); doorPivot.add(leaf);
-        addBar(leaf, 0.05, 2.82, 0.06, 0.025, 0, 0);
-        addBar(leaf, 0.05, 2.82, 0.06, 1.115, 0, 0);
-        addBar(leaf, 1.14, 0.05, 0.06, 0.57, 1.385, 0);
-        addBar(leaf, 1.14, 0.07, 0.06, 0.57, -1.375, 0);
-        const dg = new THREE.Mesh(new THREE.BoxGeometry(1.04, 2.7, 0.014), glassMat);
-        dg.position.set(0.57, 0, 0); leaf.add(dg);
-        addBar(leaf, 0.022, 0.65, 0.022, 1.03, -0.05, 0.065);
-        addBar(leaf, 0.022, 0.65, 0.022, 1.03, -0.05, -0.065);
-
-        let yaw = -0.42, pitch = 0.2, radius = 7.4, lookX = 0.15, lookY = -0.1;
-        let cy = yaw, cp = pitch, cr = radius, clx = lookX, cly = lookY;
-        let drag = false, px = 0, py = 0;
-        let doorOpen = false, exploded = false, rafId = null, heroVisible = true, swayT = 0, swayEnabled = true;
-
-        new IntersectionObserver(entries => {
-          heroVisible = entries[0].isIntersecting;
-        }, { threshold: 0.05 }).observe(document.getElementById('hero3d'));
-
-        function scheduleRender() {
-          if (rafId !== null) return;
-          rafId = requestAnimationFrame(renderFrame);
-        }
-
-        // Gentle throttled auto-sway (~18fps, pauses off-screen or when tab is hidden)
-        setInterval(() => {
-          if (!heroVisible || !swayEnabled || document.hidden || drag || rafId !== null) return;
-          swayT += 0.045;
-          yaw = -0.42 + Math.sin(swayT) * 0.12;
-          scheduleRender();
-        }, 55);
-
-        wrap.addEventListener('pointerdown', e => { drag = true; swayEnabled = false; px = e.clientX; py = e.clientY; scheduleRender(); });
-        window.addEventListener('pointerup', () => { drag = false; });
-        window.addEventListener('pointermove', e => {
-          if (!drag) return;
-          yaw -= (e.clientX - px) * 0.0065;
-          pitch = Math.max(-0.08, Math.min(0.65, pitch + (e.clientY - py) * 0.0045));
-          px = e.clientX; py = e.clientY;
-          scheduleRender();
-        });
-
-        // OPTIONAL Camera Presets
-        const camPresets = {
-          full:   { yaw: -0.42, pitch: 0.20, radius: 7.4, lookX: 0.15, lookY: -0.10, sway: true },
-          handle: { yaw:  0.18, pitch: 0.06, radius: 4.1, lookX: 2.05, lookY: -0.05, sway: false },
-          track:  { yaw: -0.68, pitch: 0.34, radius: 4.5, lookX: 1.55, lookY:  1.15, sway: false }
-        };
-        document.querySelectorAll('[data-cam]').forEach(b => b.addEventListener('click', () => {
-          document.querySelectorAll('[data-cam]').forEach(x => x.classList.remove('active'));
-          b.classList.add('active');
-          const p = camPresets[b.dataset.cam];
-          yaw = p.yaw; pitch = p.pitch; radius = p.radius; lookX = p.lookX; lookY = p.lookY;
-          swayEnabled = p.sway;
-          scheduleRender();
-        }));
-
-        const finishes = { black: 0x1e1e20, bronze: 0x8c6d3f, silver: 0xc2c7ce };
-        document.querySelectorAll('[data-finish]').forEach(b => b.addEventListener('click', () => {
-          document.querySelectorAll('[data-finish]').forEach(x => x.classList.remove('active'));
-          b.classList.add('active'); frameMat.color.setHex(finishes[b.dataset.finish]);
-          scheduleRender();
-        }));
-        document.querySelectorAll('[data-glazing]').forEach(b => b.addEventListener('click', () => {
-          document.querySelectorAll('[data-glazing]').forEach(x => x.classList.remove('active'));
-          b.classList.add('active');
-          const dbl = b.dataset.glazing === 'double';
-          glassBack.visible = dbl;
-          document.getElementById('readoutStc').textContent = dbl ? '45 dB STC' : '34 dB STC';
-          document.getElementById('readoutProfile').textContent = dbl ? '100mm Double' : '45mm Slim';
-          scheduleRender();
-        }));
-        const btnDoor = document.getElementById('btnDoor');
-        btnDoor.addEventListener('click', () => {
-          doorOpen = !doorOpen; btnDoor.classList.toggle('active', doorOpen);
-          btnDoor.textContent = doorOpen ? 'Close Stile Door' : 'Open Stile Door';
-          scheduleRender();
-        });
-        const btnExplode = document.getElementById('btnExplode');
-        btnExplode.addEventListener('click', () => {
-          exploded = !exploded; btnExplode.classList.toggle('active', exploded);
-          btnExplode.textContent = exploded ? 'Reset Assembly' : 'Explode Assembly';
-          scheduleRender();
-        });
-
-        window.addEventListener('resize', () => {
-          camera.aspect = wrap.clientWidth / wrap.clientHeight; camera.updateProjectionMatrix();
-          renderer.setSize(wrap.clientWidth, wrap.clientHeight);
-          assembly.position.x = window.innerWidth > 960 ? 1.85 : 0;
-          shadowPlane.position.x = window.innerWidth > 960 ? 1.85 : 0;
-          scheduleRender();
-        });
-
-        function renderFrame() {
-          rafId = null;
-          cy += (yaw - cy) * 0.14;
-          cp += (pitch - cp) * 0.14;
-          cr += (radius - cr) * 0.14;
-          clx += (lookX - clx) * 0.14;
-          cly += (lookY - cly) * 0.14;
-          camera.position.set(Math.sin(cy)*Math.cos(cp)*cr, Math.sin(cp)*cr+0.35, Math.cos(cy)*Math.cos(cp)*cr);
-          camera.lookAt(window.innerWidth > 960 ? clx : 0, cly, 0);
-
-          const targetDoor = doorOpen ? -1.15 : 0;
-          const targetTop = exploded ? 0.45 : 0;
-          const targetBot = exploded ? -0.35 : 0;
-          const targetFront = exploded ? 0.48 : 0;
-          const targetBack = exploded ? -0.48 : 0;
-
-          doorPivot.rotation.y += (targetDoor - doorPivot.rotation.y) * 0.14;
-          topTrack.position.y += (targetTop - topTrack.position.y) * 0.14;
-          bottomTrack.position.y += (targetBot - bottomTrack.position.y) * 0.14;
-          glassFront.position.z += (targetFront - glassFront.position.z) * 0.14;
-          glassBack.position.z += (targetBack - glassBack.position.z) * 0.14;
-
-          renderer.render(scene, camera);
-
-          const stillMoving = drag ||
-            Math.abs(yaw - cy) > 0.001 ||
-            Math.abs(pitch - cp) > 0.001 ||
-            Math.abs(radius - cr) > 0.01 ||
-            Math.abs(lookX - clx) > 0.005 ||
-            Math.abs(targetDoor - doorPivot.rotation.y) > 0.002 ||
-            Math.abs(targetTop - topTrack.position.y) > 0.002;
-          if (stillMoving) scheduleRender();
-        }
-        scheduleRender();
-      })();
-
       /* 2. Interactive Execution Stage */
       (function initExecStage() {
         const stages = {
