@@ -121,24 +121,30 @@
         <div id="canvas-wrap">
             <canvas id="glass-canvas"></canvas>
             <div class="pins-layer" id="pinsLayer"></div>
-            <div class="sound-hud" id="soundHud">
-                <div><span>EXTERIOR</span><strong id="soundOutVal">75 dB</strong></div>
-                <div class="sound-arrow">→</div>
-                <div><span>INTERIOR</span><strong id="soundInVal">30 dB</strong></div>
-                <div><span>ATTENUATION</span><strong id="soundDropVal" style="color:#4ade80;">-45 dB Isolated</strong></div>
-            </div>
-            <div class="part-card" id="partCard" data-idx="0">
-                <div class="pc-top">
-                    <span class="pc-code" id="pcCode">01 · GPS 100BM-01</span>
-                    <button type="button" class="pc-close" id="pcClose" aria-label="Close inspector">&times;</button>
+            <div class="hud-top-stack">
+                <div class="sound-hud" id="soundHud">
+                    <div><span>EXTERIOR</span><strong id="soundOutVal">75 dB</strong></div>
+                    <div class="sound-arrow">→</div>
+                    <div><span>INTERIOR</span><strong id="soundInVal">30 dB</strong></div>
+                    <div><span>ATTENUATION</span><strong id="soundDropVal" style="color:#4ade80;">-45 dB Isolated</strong></div>
                 </div>
-                <h4 id="pcTitle">Top Ceiling Pocket</h4>
-                <span class="pc-db" id="pcDb">Plumb &amp; Upper Acoustic Seal</span>
-                <div class="pc-blueprint" id="pcBlueprint"></div>
-                <p id="pcDesc"></p>
-                <div class="pc-nav">
-                    <button type="button" id="pcPrev">← Prev Layer</button>
-                    <button type="button" id="pcNext">Next Layer →</button>
+                <div class="access-hud" id="accessHud">
+                    <span class="access-dot"></span>
+                    <span>ACCESS CONTROL: EM / Shear Lock · RFID Reader · Fire Fail-Safe</span>
+                </div>
+                <div class="part-card" id="partCard" data-idx="0">
+                    <div class="pc-top">
+                        <span class="pc-code" id="pcCode">01 · GPS 100BM-01</span>
+                        <button type="button" class="pc-close" id="pcClose" aria-label="Close inspector">&times;</button>
+                    </div>
+                    <h4 id="pcTitle">Top Ceiling Pocket</h4>
+                    <span class="pc-db" id="pcDb">Plumb &amp; Upper Acoustic Seal</span>
+                    <div class="pc-blueprint" id="pcBlueprint"></div>
+                    <p id="pcDesc"></p>
+                    <div class="pc-nav">
+                        <button type="button" id="pcPrev">← Prev Layer</button>
+                        <button type="button" id="pcNext">Next Layer →</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -171,11 +177,20 @@
                         </div>
                     </div>
                     <div class="dock-group">
+                        <span class="dock-label">Privacy / Glass</span>
+                        <div class="dock-btns">
+                            <button class="dock-btn active" data-privacy="clear">Clear</button>
+                            <button class="dock-btn" data-privacy="band">Frosted Band</button>
+                            <button class="dock-btn" data-privacy="smart">Smart Frost</button>
+                        </div>
+                    </div>
+                    <div class="dock-group">
                         <span class="dock-label">3D Inspection</span>
                         <div class="dock-btns">
                             <button class="dock-btn" id="btnDoor">Open Stile Door</button>
                             <button class="dock-btn" id="btnExplode">Explode Assembly</button>
                             <button class="dock-btn" id="btnSound">Sound Wave (dB)</button>
+                            <button class="dock-btn" id="btnAccess">Access Control</button>
                         </div>
                     </div>
                     <!-- OPTIONAL: Camera Presets (remove this div + preset JS to undo) -->
@@ -323,6 +338,9 @@
             </div>
         </div>
     </section>
+
+    <!-- 3b. GCC & Enterprise Meeting Readiness Suite -->
+    <section class="section" id="gccSuiteMount"></section>
 
     <!-- 4. Real Bangalore Installations: 3D Coverflow Gallery -->
     <section class="section" id="projects">
@@ -502,6 +520,7 @@
     <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
     <script src="profile-drawings.js"></script>
     <script src="partition-3d.js"></script>
+    <script src="gcc-suite.js"></script>
     <script>
       /* 2. Interactive Execution Stage */
       (function initExecStage() {

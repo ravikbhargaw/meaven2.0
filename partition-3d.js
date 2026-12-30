@@ -297,6 +297,11 @@
     const gasketGroup = makePartGroup('gaskets', makeGasketMat);
     const glassFrontGroup = makePartGroup('glassFront', () => makeGlassMat(0xd5edf0));
     const glassBackGroup = makePartGroup('glassBack', () => makeGlassMat(0xc7e2e8));
+    const frostBandMat = new THREE.MeshStandardMaterial({
+      color: 0xf3f5f6, roughness: 0.78, metalness: 0.02, transparent: true, opacity: 0.72, depthWrite: false
+    });
+    partMaterials.frostBand = frostBandMat;
+    const frostBands = [];
 
     // Door assembly has a pivot for swinging, plus sub-groups for stile, glass, railHead, dropSeal
     const doorPivot = new THREE.Group();
@@ -402,6 +407,11 @@
       gf.position.set(x, -0.01, glassZ);
       glassFrontGroup.add(gf);
 
+      const bandF = new THREE.Mesh(new THREE.BoxGeometry(w - 0.01, 0.42, 0.014), frostBandMat);
+      bandF.position.set(x, -0.05, glassZ);
+      glassFrontGroup.add(bandF);
+      frostBands.push(bandF);
+
       // Subtle glass edge highlight
       const edges = new THREE.LineSegments(
         new THREE.EdgesGeometry(gf.geometry),
@@ -414,6 +424,10 @@
         const gb = new THREE.Mesh(new THREE.BoxGeometry(w, 2.82, 0.012), partMaterials.glassBack);
         gb.position.set(x, -0.01, -glassZ);
         glassBackGroup.add(gb);
+        const bandB = new THREE.Mesh(new THREE.BoxGeometry(w - 0.01, 0.42, 0.014), frostBandMat);
+        bandB.position.set(x, -0.05, -glassZ);
+        glassBackGroup.add(bandB);
+        frostBands.push(bandB);
         const edgesB = new THREE.LineSegments(
           new THREE.EdgesGeometry(gb.geometry),
           new THREE.LineBasicMaterial({ color: 0x89aab0, transparent: true, opacity: 0.4 })
@@ -441,15 +455,52 @@
     addPartMesh(doorRailSnapGroup, sHeadPts, 0.94, partMaterials.doorRailSnap, 'horiz', [0.55, -1.35, 0]);
     addPartMesh(doorRailSnapGroup, sHeadPts, 0.94, partMaterials.doorRailSnap, 'horiz', [0.55, 1.27, 0]);
 
-    // Door Glazing
+    // Door Glazing + Manifestation Band
     const dGlass = new THREE.Mesh(new THREE.BoxGeometry(0.95, 2.62, isDouble ? 0.014 : 0.012), partMaterials.doorGlass);
     dGlass.position.set(0.55, -0.04, 0);
     doorGlassGroup.add(dGlass);
+    const bandD = new THREE.Mesh(new THREE.BoxGeometry(0.94, 0.42, isDouble ? 0.016 : 0.014), frostBandMat);
+    bandD.position.set(0.55, -0.05, 0);
+    doorGlassGroup.add(bandD);
+    frostBands.push(bandD);
     if (isDouble) {
       const dGlass2 = new THREE.Mesh(new THREE.BoxGeometry(0.95, 2.62, 0.010), partMaterials.doorGlass);
       dGlass2.position.set(0.55, -0.04, -0.020);
       doorGlassGroup.add(dGlass2);
     }
+
+    // 6b. IT-SECURITY & ACCESS CONTROL HARDWARE (EM / Shear Lock, RFID Reader, Concealed Conduit)
+    const accMetalMat = new THREE.MeshStandardMaterial({ color: 0x383a40, roughness: 0.3, metalness: 0.85 });
+    const accGlowMat = new THREE.MeshBasicMaterial({ color: 0x22c55e });
+    const accWireMat = new THREE.MeshBasicMaterial({ color: 0xdf9f27 });
+
+    const accessGroup = new THREE.Group();
+    // EM Lock Header Unit mounted inside top door frame (x = 0.08, y = 1.35)
+    const emLock = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.055, isDouble ? 0.068 : 0.05), accMetalMat);
+    emLock.position.set(0.08, 1.365, 0);
+    // RFID / Biometric Badge Reader on strike jamb (x = 0.355, y = -0.06, front face)
+    const rfidBody = new THREE.Mesh(new THREE.BoxGeometry(0.056, 0.135, 0.024), accMetalMat);
+    rfidBody.position.set(0.355, -0.06, (isDouble ? 0.042 : 0.036) + 0.014);
+    const rfidLed = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.008, 0.004), accGlowMat);
+    rfidLed.position.set(0.355, -0.01, (isDouble ? 0.042 : 0.036) + 0.028);
+    // Concealed Jamb Conduit & Door Loop line on hinge jamb
+    const conduit = new THREE.Mesh(new THREE.BoxGeometry(0.012, 2.75, 0.012), accWireMat);
+    conduit.position.set(-0.825, 0.02, 0.02);
+    const doorLoop = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.14, 10), accMetalMat);
+    doorLoop.rotation.z = Math.PI / 2;
+    doorLoop.position.set(-0.79, 0.72, 0.025);
+    accessGroup.add(emLock, rfidBody, rfidLed, conduit, doorLoop);
+    accessGroup.visible = false;
+    assembly.add(accessGroup);
+    parts.accessGroup = accessGroup;
+
+    // Armature strike plate on top door rail (moves with door leaf)
+    const armature = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.018, 0.044), accMetalMat);
+    armature.position.set(0.88, 1.362, 0);
+    armature.visible = false;
+    doorStileGroup.add(armature);
+    parts.armature = armature;
+    parts.frostBands = frostBands;
 
     // Architectural Pull Handle & Lockbox
     const hFront = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.62, 16), handleMat);
@@ -607,7 +658,31 @@
   let doorOpen = false;
   let explodeTarget = 0, explodeCur = 0;
   let soundActive = false, soundTime = 0;
+  let privacyMode = 'clear'; // 'clear' | 'band' | 'smart'
+  let accessActive = false;
   let rafId = null, heroVisible = true, swayT = 0, swayEnabled = true;
+
+  function applyPrivacyAndAccess() {
+    const isSmart = privacyMode === 'smart';
+    const isBand = privacyMode === 'band';
+    ['glassFront', 'glassBack', 'doorGlass'].forEach(k => {
+      const m = partMaterials[k];
+      if (!m) return;
+      m.color.setHex(isSmart ? 0xf2f4f6 : (k === 'glassBack' ? 0xc7e2e8 : 0xd5edf0));
+      m.roughness = isSmart ? 0.85 : 0.08;
+      if (currentHighlight === null) {
+        m.opacity = isSmart ? 0.84 : 0.32;
+      }
+    });
+    if (parts.frostBands) {
+      parts.frostBands.forEach(b => { b.visible = isBand; });
+    }
+    if (parts.accessGroup) parts.accessGroup.visible = accessActive;
+    if (parts.armature) parts.armature.visible = accessActive;
+    const ah = document.getElementById('accessHud');
+    if (ah) ah.classList.toggle('visible', accessActive);
+  }
+  applyPrivacyAndAccess();
 
   new IntersectionObserver(entries => {
     heroVisible = entries[0].isIntersecting;
@@ -742,12 +817,13 @@
       const m = partMaterials[k];
       if (!m || k === 'guideLines' || k === 'cavity') return;
       if (!ghost) {
-        m.opacity = (k === 'glassFront' || k === 'glassBack' || k === 'doorGlass') ? 0.32 : 1;
+        const gOp = privacyMode === 'smart' ? 0.84 : 0.32;
+        m.opacity = (k === 'glassFront' || k === 'glassBack' || k === 'doorGlass') ? gOp : 1;
       } else {
         const isMatch = k === currentHighlight || mapKey(k) === currentHighlight ||
           (currentHighlight === 'gaskets' && (k === 'glassFront' || k === 'glassBack'));
         if (k === 'glassFront' || k === 'glassBack' || k === 'doorGlass') {
-          m.opacity = isMatch ? 0.42 : 0.08;
+          m.opacity = isMatch ? (privacyMode === 'smart' ? 0.86 : 0.42) : 0.08;
         } else {
           m.opacity = isMatch ? 1 : 0.16;
         }
@@ -846,13 +922,12 @@
   }));
 
   // Glazing System Switcher (100 Series vs 45 Series)
-  document.querySelectorAll('[data-glazing]').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('[data-glazing]').forEach(x => x.classList.remove('active'));
-    b.classList.add('active');
-    const sys = b.dataset.glazing;
+  function switchGlazingSystem(sys) {
+    document.querySelectorAll('[data-glazing]').forEach(x => x.classList.toggle('active', x.dataset.glazing === sys));
     buildPartitionSystem(sys);
     rebuildPinDOM();
     clearHotspot();
+    applyPrivacyAndAccess();
     const dbl = sys === 'double';
     document.getElementById('readoutStc').textContent = dbl ? '45 dB STC' : '34 dB STC';
     document.getElementById('readoutProfile').textContent = dbl ? '100mm + SD 45 (46mm)' : '45mm + SD 36 (36mm)';
@@ -860,7 +935,49 @@
     if (rf) rf.textContent = dbl ? '100mm · MDS-07' : '45×45mm · DF-04';
     updateSoundBadge();
     scheduleRender();
+  }
+  document.querySelectorAll('[data-glazing]').forEach(b => b.addEventListener('click', () => {
+    switchGlazingSystem(b.dataset.glazing);
   }));
+
+  // Privacy / Manifestation Mode Switcher
+  function setPrivacyMode(mode) {
+    privacyMode = mode;
+    document.querySelectorAll('[data-privacy]').forEach(x => x.classList.toggle('active', x.dataset.privacy === mode));
+    applyPrivacyAndAccess();
+    scheduleRender();
+  }
+  document.querySelectorAll('[data-privacy]').forEach(b => b.addEventListener('click', () => {
+    setPrivacyMode(b.dataset.privacy);
+  }));
+
+  // Access Control Hardware Toggle
+  const btnAccess = document.getElementById('btnAccess');
+  function setAccessMode(on) {
+    accessActive = !!on;
+    if (btnAccess) btnAccess.classList.toggle('active', accessActive);
+    applyPrivacyAndAccess();
+    if (accessActive && !currentHighlight) {
+      setCameraPreset('handle');
+    } else if (!accessActive && !currentHighlight) {
+      setCameraPreset('full');
+    }
+    scheduleRender();
+  }
+  if (btnAccess) {
+    btnAccess.addEventListener('click', () => setAccessMode(!accessActive));
+  }
+
+  // Global hook for GCC Room Matrix ("Load in 3D Twin")
+  window.Meaven3D = {
+    applyPreset(opts) {
+      if (opts.system) switchGlazingSystem(opts.system);
+      if (opts.privacy) setPrivacyMode(opts.privacy);
+      if (typeof opts.access === 'boolean') setAccessMode(opts.access);
+      if (opts.cam) setCameraPreset(opts.cam);
+      scheduleRender();
+    }
+  };
 
   // Door Open / Close (animates stile door swing + Drop-Down Seal engaging!)
   btnDoor.addEventListener('click', () => {
